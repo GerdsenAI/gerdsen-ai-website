@@ -1,0 +1,129 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/
+.pnp.*
+
+# Jekyll
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+
+# macOS
+.DS_Store
+*.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*_temp.*
+.tmp/
+.cache/
+
+# Backup files
+*.backup
+*.backup-*
+*.bak
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets, credentials, and keys (public repo safeguards)
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+id_rsa*
+id_ed25519*
+*.ppk
+secrets.*
+credentials.*
+*_rsa
+*_dsa
+.aws/
+.ssh/
+firebase-adminsdk*.json
+service-account*.json
+google-credentials*.json
+gcp-key*.json
+*-secret.yaml
+*-secret.yml
+
+# Build outputs
+dist/
+build/
+out/
+
+# Config directories
+.config/
+
+# Testing
+coverage/
+.nyc_output/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.venv/
+
+# Internal documentation (not public-facing)
+.docs/
+.agent/
+CLAUDE.md
+WEBSITE_ANALYSIS.md
+WEBSITE_FEEDBACK.md
+RESPONSIVE_ANALYSIS.md
+FINAL_RECOMMENDATIONS.md
+DEPLOYMENT_GUIDE.md
+CONTACT_FORM_SETUP.md
+JEKYLL_SETUP.md
+video-upscale-solution.md
+
+# Test files and development artifacts
+fixes/
+*-test.html
+*-test.js
+test-*.js
+test-*.html
+*-diagnostic.js
+*-solution.md
+responsive-improvements.css
+builder.config.json
+
+# Local/dev directories (not part of the published site)
+.temp/
+.verify/
+legacy/
+skills/
+
+# Source/unused media (excluded from build, not needed in tracking)
+assets/images/originals/
+assets/images/unused/
+.vercel
