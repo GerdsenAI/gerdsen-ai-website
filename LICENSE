@@ -1,0 +1,12 @@
+Copyright (c) 2026 GerdsenAI. All rights reserved.
+
+This repository contains the GERDSEN AI public website, including site copy,
+branding, media, and proprietary source. No open-source license is granted
+for site copy, branding, or proprietary code.
+
+You may view this public repository. You may not copy, modify, distribute,
+sublicense, or otherwise use those materials except as GerdsenAI permits in
+writing or as required by law.
+
+Third-party packages listed in package.json and package-lock.json remain
+under their own licenses.
