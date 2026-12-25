@@ -4,12 +4,17 @@
   "description": "GERDSEN AI Company Website - Jekyll static site",
   "scripts": {
     "dev": "npx http-server -p 4000 -c-1",
-    "start": "npx http-server -p 4000 -c-1"
+    "start": "npx http-server -p 4000 -c-1",
+    "test": "python3 -m unittest discover -s tests -v"
   },
   "devDependencies": {
     "http-server": "^14.1.1"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0"
+  },
+  "overrides": {
+    "qs": "6.17.2",
+    "follow-redirects": "1.16.3"
   }
 }

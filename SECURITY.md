@@ -31,7 +31,7 @@ These are candidate production controls, not observed deployment status.
 
 ## Dependency Alerts
 
-`package-lock.json` is used only for local preview (`npm run dev` via http-server). The preview dependency tree includes qs and follow-redirects; review the current advisories and update the lockfile separately. These packages are not used by the static website in a browser. Do not assume deployment or advisory clearance from a dependency PR.
+`package-lock.json` is used only for local preview (`npm run dev` via http-server). `qs` and `follow-redirects` are transitive preview dependencies of `http-server`, pinned via `overrides` in `package.json` (`qs@6.17.2`, `follow-redirects@1.16.3`). These packages are not used by the static website in a browser.
 
 ## Local Checks
 
