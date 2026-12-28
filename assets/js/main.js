@@ -218,12 +218,18 @@ function initContactForm() {
             _gotcha: ""
         };
 
+        const action = form.getAttribute("action") || "";
+        if (action !== "https://formspree.io/f/xeozyrwa") {
+            showStatus("This form is not available. Email info@gerdsen.ai instead.", "is-error");
+            return;
+        }
+
         submitButton.disabled = true;
         submitButton.setAttribute("aria-busy", "true");
         submitButton.textContent = "Sending Message...";
 
         try {
-            const response = await fetch(form.action || "https://formspree.io/f/xeozyrwa", {
+            const response = await fetch(action, {
                 method: "POST",
                 headers: {
                     Accept: "application/json",
@@ -331,4 +337,32 @@ document.addEventListener("DOMContentLoaded", () => {
     initServiceDetails();
     initContactForm();
     initParticles();
+    initMediaPower();
 });
+
+function initMediaPower() {
+    const videos = Array.from(document.querySelectorAll("video"));
+    if (!videos.length) {
+        return;
+    }
+
+    const apply = () => {
+        const shouldPause = document.hidden || REDUCED_MOTION_QUERY.matches;
+        videos.forEach((video) => {
+            if (shouldPause) {
+                video.pause();
+                video.removeAttribute("autoplay");
+                return;
+            }
+
+            const playAttempt = video.play();
+            if (playAttempt && typeof playAttempt.catch === "function") {
+                playAttempt.catch(() => {});
+            }
+        });
+    };
+
+    bindMediaQueryChange(REDUCED_MOTION_QUERY, apply);
+    document.addEventListener("visibilitychange", apply);
+    apply();
+}

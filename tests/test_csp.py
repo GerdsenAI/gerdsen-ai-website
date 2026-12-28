@@ -84,8 +84,11 @@ class CSPTests(unittest.TestCase):
         self.assertEqual(self.policy["default-src"], ["'self'"])
         self.assertEqual(self.policy["object-src"], ["'none'"])
         self.assertEqual(self.policy["base-uri"], ["'none'"])
-        self.assertEqual(self.policy["style-src"], ["'self'", "https://fonts.googleapis.com"])
-        self.assertEqual(self.policy["font-src"], ["'self'", "https://fonts.gstatic.com"])
+        self.assertEqual(self.policy["style-src"], ["'self'"])
+        self.assertEqual(self.policy["font-src"], ["'self'"])
+        self.assertEqual(self.policy["media-src"], ["'self'"])
+        self.assertEqual(self.policy["frame-src"], ["'none'"])
+        self.assertEqual(self.policy["upgrade-insecure-requests"], [])
         self.assertEqual(self.policy["connect-src"], ["'self'", "https://formspree.io"])
         self.assertEqual(self.policy["form-action"], ["'self'", "https://formspree.io"])
         self.assertIn(({"src": "assets/js/main.js", "defer": None}, ""), [
@@ -100,6 +103,23 @@ class CSPTests(unittest.TestCase):
         self.assertEqual(inputs["company-website"]["name"], "_gotcha")
         self.assertEqual(inputs["company-website"]["tabindex"], "-1")
         self.assertIn('name="referrer" content="no-referrer"', self.html)
+        self.assertNotIn("fonts.googleapis.com", self.html)
+        self.assertNotIn("fonts.gstatic.com", self.html)
+        self.assertNotIn("chroraquest.com", self.html)
+        self.assertIn("choraquest.com", self.html)
+        self.assertIn('href="assets/fonts/courier-prime-400.woff2"', self.html)
+
+    def test_security_txt_and_media_power(self):
+        security = (ROOT / ".well-known" / "security.txt").read_text(encoding="utf-8")
+        self.assertTrue(security.startswith("Contact: mailto:security@gerdsen.ai\n"))
+        script = (ROOT / "assets" / "js" / "main.js").read_text(encoding="utf-8")
+        self.assertIn('action !== "https://formspree.io/f/xeozyrwa"', script)
+        self.assertNotIn("form.action ||", script)
+        self.assertIn("function initMediaPower()", script)
+        self.assertIn("document.hidden || REDUCED_MOTION_QUERY.matches", script)
+        self.assertNotIn("wakeLock", script)
+        self.assertIn('url("../fonts/courier-prime-400.woff2")', self.css)
+        self.assertIn('url("../fonts/ibm-plex-mono-400.woff2")', self.css)
 
     def test_documented_header_matches_meta_plus_header_only_framing(self):
         header = parse_policy(re.search(r"```\n(default-src.*?)```", self.docs, re.S).group(1))

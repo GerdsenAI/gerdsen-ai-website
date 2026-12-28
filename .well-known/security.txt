@@ -1,3 +1,4 @@
+Contact: mailto:security@gerdsen.ai
 Contact: https://gerdsen.ai/#contact
 Expires: 2027-12-27T00:00:00.000Z
 Preferred-Languages: en
