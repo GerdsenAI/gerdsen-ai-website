@@ -1,0 +1,9 @@
+Latin subsets used by https://gerdsen.ai. Full families remain under the SIL Open Font License 1.1 (see OFL.txt).
+
+Courier Prime
+Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime)
+Reserved Font Name "Courier Prime"
+
+IBM Plex Mono
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex"
+https://github.com/IBM/plex
