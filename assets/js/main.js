@@ -188,12 +188,34 @@ function initContactForm() {
         event.preventDefault();
 
         const formData = new FormData(form);
+        const clip = (value, max) => String(value || "").trim().slice(0, max);
+        const allowedProjects = new Set([
+            "AI Pipeline Development",
+            "MCP Server Integration",
+            "LLM Training & Fine-Tuning",
+            "Computer Vision System",
+            "Edge AI / IoT Deployment",
+            "AI Strategy Consultation",
+            "Other"
+        ]);
+        const project = clip(formData.get("project"), 80);
+        if (clip(formData.get("_gotcha"), 200)) {
+            form.reset();
+            showStatus("Message sent successfully. We will get back to you within 24 hours.", "is-success");
+            return;
+        }
+        if (!allowedProjects.has(project)) {
+            showStatus("Choose a project type from the list, then send the message again.", "is-error");
+            return;
+        }
+
         const payload = {
-            name: formData.get("name"),
-            email: formData.get("email"),
-            company: formData.get("company") || "Not specified",
-            project: formData.get("project") || "Not specified",
-            message: formData.get("message")
+            name: clip(formData.get("name"), 120),
+            email: clip(formData.get("email"), 254),
+            company: clip(formData.get("company"), 160) || "Not specified",
+            project,
+            message: clip(formData.get("message"), 4000),
+            _gotcha: ""
         };
 
         submitButton.disabled = true;

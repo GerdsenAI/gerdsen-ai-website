@@ -82,6 +82,8 @@ class CSPTests(unittest.TestCase):
 
     def test_existing_resources_and_contact_destination_remain_allowed(self):
         self.assertEqual(self.policy["default-src"], ["'self'"])
+        self.assertEqual(self.policy["object-src"], ["'none'"])
+        self.assertEqual(self.policy["base-uri"], ["'none'"])
         self.assertEqual(self.policy["style-src"], ["'self'", "https://fonts.googleapis.com"])
         self.assertEqual(self.policy["font-src"], ["'self'", "https://fonts.gstatic.com"])
         self.assertEqual(self.policy["connect-src"], ["'self'", "https://formspree.io"])
@@ -92,6 +94,12 @@ class CSPTests(unittest.TestCase):
         forms = [attrs for tag, attrs in self.page.tags if tag == "form"]
         self.assertEqual(len(forms), 1)
         self.assertEqual(forms[0]["action"], "https://formspree.io/f/xeozyrwa")
+        inputs = {attrs.get("id"): attrs for tag, attrs in self.page.tags if tag == "input"}
+        self.assertEqual(inputs["name"]["maxlength"], "120")
+        self.assertEqual(inputs["email"]["maxlength"], "254")
+        self.assertEqual(inputs["company-website"]["name"], "_gotcha")
+        self.assertEqual(inputs["company-website"]["tabindex"], "-1")
+        self.assertIn('name="referrer" content="no-referrer"', self.html)
 
     def test_documented_header_matches_meta_plus_header_only_framing(self):
         header = parse_policy(re.search(r"```\n(default-src.*?)```", self.docs, re.S).group(1))

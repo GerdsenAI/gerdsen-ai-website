@@ -1,0 +1,5 @@
+Contact: https://gerdsen.ai/#contact
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://gerdsen.ai/.well-known/security.txt
+Policy: https://github.com/GerdsenAI/gerdsen-ai-website/blob/main/SECURITY.md

@@ -25,6 +25,9 @@ Disallow: /DEPLOYMENT_GUIDE.md
 Disallow: /JEKYLL_SETUP.md
 Disallow: /WEBSITE_ANALYSIS.md
 Disallow: /WEBSITE_FEEDBACK.md
+Disallow: /serve-local.sh
+Disallow: /vercel.json
+Disallow: /templates/
 
 # Cache and optimization
 Crawl-delay: 1

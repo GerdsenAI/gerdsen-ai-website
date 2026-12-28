@@ -21,6 +21,9 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
+include:
+  - .well-known
+
 # Exclude files from build
 exclude:
   - .temp
@@ -40,6 +43,9 @@ exclude:
   - assets/images/proof/vector-db-diagram.png
   - legacy
   - "*.md"
+  - serve-local.sh
+  - vercel.json
+  - templates
 
 # Custom variables
 company:
