@@ -91,11 +91,11 @@ function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (event) => {
             const targetId = anchor.getAttribute("href");
-            if (!targetId || targetId === "#") {
+            if (!targetId || !/^#[A-Za-z][\w-]*$/.test(targetId)) {
                 return;
             }
 
-            const target = document.querySelector(targetId);
+            const target = document.getElementById(targetId.slice(1));
             if (!target) {
                 return;
             }
