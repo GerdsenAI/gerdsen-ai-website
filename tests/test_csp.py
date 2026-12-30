@@ -67,6 +67,7 @@ class CSPTests(unittest.TestCase):
         self.assertEqual(inline, ['document.documentElement.classList.add("js");'])
         digest = base64.b64encode(hashlib.sha256(inline[0].encode()).digest()).decode()
         self.assertEqual(self.policy["script-src"], ["'self'", f"'sha256-{digest}'"])
+        self.assertEqual(self.policy["script-src-attr"], ["'none'"])
         self.assertLess(self.html.index('http-equiv="Content-Security-Policy"'), self.html.index(inline[0]))
         self.assertLess(self.html.index(inline[0]), self.html.index("</head>"))
         self.assertNotIn("'unsafe-inline'", self.policy["script-src"])
@@ -118,6 +119,9 @@ class CSPTests(unittest.TestCase):
         self.assertIn("function initMediaPower()", script)
         self.assertIn("document.hidden || REDUCED_MOTION_QUERY.matches", script)
         self.assertNotIn("wakeLock", script)
+        package = (ROOT / "package.json").read_text(encoding="utf-8")
+        self.assertIn('"dev": "npx http-server -a 127.0.0.1 -p 4000 -c-1"', package)
+        self.assertIn('"start": "npx http-server -a 127.0.0.1 -p 4000 -c-1"', package)
         self.assertIn('url("../fonts/courier-prime-400.woff2")', self.css)
         self.assertIn('url("../fonts/ibm-plex-mono-400.woff2")', self.css)
 

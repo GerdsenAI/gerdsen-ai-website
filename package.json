@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "GERDSEN AI Company Website - Jekyll static site",
   "scripts": {
-    "dev": "npx http-server -p 4000 -c-1",
-    "start": "npx http-server -p 4000 -c-1",
+    "dev": "npx http-server -a 127.0.0.1 -p 4000 -c-1",
+    "start": "npx http-server -a 127.0.0.1 -p 4000 -c-1",
     "test": "python3 -m unittest discover -s tests -v"
   },
   "devDependencies": {
