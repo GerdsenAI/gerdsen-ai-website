@@ -259,13 +259,14 @@ function initContactForm() {
 
 function initParticles() {
     const canvas = document.getElementById("particle-field");
-    if (!canvas || REDUCED_MOTION_QUERY.matches) {
+    if (!canvas) {
         return;
     }
 
     const context = canvas.getContext("2d");
     const particles = [];
     let animationFrame = 0;
+    let running = false;
     let width = 0;
     let height = 0;
 
@@ -292,7 +293,16 @@ function initParticles() {
         }
     };
 
-    const draw = () => {
+    const stop = () => {
+        running = false;
+        window.cancelAnimationFrame(animationFrame);
+    };
+
+    const frame = () => {
+        if (!running) {
+            return;
+        }
+
         context.clearRect(0, 0, width, height);
 
         particles.forEach((particle) => {
@@ -312,21 +322,28 @@ function initParticles() {
             context.fill();
         });
 
-        animationFrame = window.requestAnimationFrame(draw);
+        animationFrame = window.requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+        if (document.hidden || REDUCED_MOTION_QUERY.matches) {
+            stop();
+            return;
+        }
+
+        if (running) {
+            return;
+        }
+
+        running = true;
+        frame();
     };
 
     window.addEventListener("resize", resize);
     resize();
-    draw();
-
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-            window.cancelAnimationFrame(animationFrame);
-            return;
-        }
-
-        draw();
-    });
+    document.addEventListener("visibilitychange", start);
+    bindMediaQueryChange(REDUCED_MOTION_QUERY, start);
+    start();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

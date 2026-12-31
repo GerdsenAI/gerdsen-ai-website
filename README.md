@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`npm start` is the same command: `npx http-server -p 4000 -c-1`.
+`npm start` is the same command: `npx http-server -a 127.0.0.1 -p 4000 -c-1`. Do not drop `-a 127.0.0.1`; without it the preview listens on every interface.
 
 ## Tests
 

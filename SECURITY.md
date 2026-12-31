@@ -41,6 +41,15 @@ This public policy records only https://gerdsen.ai and the hosts a visitor can r
 
 Dependabot alerts are disabled on this repository. Code scanning has no analysis. Secret scanning returned no open alerts. The legacy public `GerdsenAI/gerdsen-ai` repository still has open, merge-conflicted Dependabot pull request #12 (`qs` 6.14.0 to 6.14.1). Its open-alert list was empty. This site already pins `qs@6.17.2` and `follow-redirects@1.16.3` for local preview only. Pull request #12 stops at `qs` 6.14.1, which does not reach the 6.16.1 advisory floor, so it is not the fix.
 
+### Observed on 2026-12-31
+
+Checked again without an access session. https://gerdsen.ai is HTTP 200 (Last-Modified Wed, 30 Dec 2026 08:28:33 GMT). The response still has no Content-Security-Policy, HSTS, nosniff, framing, Referrer-Policy, Permissions-Policy, COOP, or CORP header, and GitHub Pages still sends `access-control-allow-origin: *`. `/status` is a 404. The hero status line is static copy.
+
+https://portal.gerdsen.ai `/`, `/health`, `/api/health`, and `/status` return HTTP 401 `invalid_token`, with protected-resource metadata reporting `"protected": true`. That is the access edge, not an application health check. Nothing behind the gate was called. https://keepawake.gerdsen.ai does not resolve. This page does not call the Screen Wake Lock API. Looping video and the hero canvas both stop while the tab is hidden or reduced motion is requested.
+
+https://grumman.ai is HTTP 200 with HSTS preload, a CSP that includes `frame-ancestors 'none'` and trusted types, COOP, CORP, nosniff, `Referrer-Policy: no-referrer`, and a locked Permissions-Policy. Its `/status` and `/.well-known/security.txt` are 404. The scripts it serves do not request a wake lock.
+
+
 ## Dependency Alerts
 
 `package-lock.json` is used only for local preview (`npm run dev` via http-server). `qs` and `follow-redirects` are transitive preview dependencies of `http-server`, pinned via `overrides` in `package.json` (`qs@6.17.2`, `follow-redirects@1.16.3`). These packages are not used by the static website in a browser. Dependabot alerts are disabled on this public repository. `@fortawesome/fontawesome-free` was removed from `package.json`; it was locked and never referenced by the page.
