@@ -119,9 +119,18 @@ class CSPTests(unittest.TestCase):
         self.assertIn("function initMediaPower()", script)
         self.assertIn("document.hidden || REDUCED_MOTION_QUERY.matches", script)
         self.assertNotIn("wakeLock", script)
+        self.assertIn("document.getElementById(targetId.slice(1))", script)
+        self.assertNotIn("document.querySelector(targetId)", script)
+        self.assertIn("bindMediaQueryChange(REDUCED_MOTION_QUERY, start)", script)
+        self.assertNotIn("GrummanAI-", self.docs)
+        self.assertNotIn("GerdsenAI_KeepAwake", self.docs)
+        self.assertNotIn("CVE-2026-", self.docs)
         package = (ROOT / "package.json").read_text(encoding="utf-8")
         self.assertIn('"dev": "npx http-server -a 127.0.0.1 -p 4000 -c-1"', package)
         self.assertIn('"start": "npx http-server -a 127.0.0.1 -p 4000 -c-1"', package)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("npx http-server -a 127.0.0.1 -p 4000 -c-1", readme)
+        self.assertNotIn("npx http-server -p 4000 -c-1", readme)
         self.assertIn('url("../fonts/courier-prime-400.woff2")', self.css)
         self.assertIn('url("../fonts/ibm-plex-mono-400.woff2")', self.css)
 
@@ -132,6 +141,24 @@ class CSPTests(unittest.TestCase):
         self.assertNotIn("frame-ancestors", self.policy)
         self.assertIn("response-header-only", self.docs)
         self.assertIn("browsers ignore it in a meta policy", self.docs)
+
+
+    def test_editorial_template_matches_page_framing_limits(self):
+        editorial = (ROOT / "templates" / "editorial.html").read_text(encoding="utf-8")
+        match = re.search(
+            r'http-equiv="Content-Security-Policy" content="([^"]+)"',
+            editorial,
+        )
+        self.assertIsNotNone(match)
+        policy = parse_policy(match.group(1))
+        self.assertEqual(policy["script-src"], ["'self'"])
+        self.assertEqual(policy["script-src-attr"], ["'none'"])
+        self.assertEqual(policy["frame-src"], ["'none'"])
+        self.assertEqual(policy["media-src"], ["'self'"])
+        self.assertEqual(policy["upgrade-insecure-requests"], [])
+        self.assertNotIn("'unsafe-inline'", policy["script-src"])
+        self.assertNotIn("'unsafe-eval'", policy["script-src"])
+        self.assertNotIn("frame-ancestors", policy)
 
 
 if __name__ == "__main__":
