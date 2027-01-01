@@ -346,6 +346,17 @@ function initParticles() {
     start();
 }
 
+function initDirectMail() {
+    const link = document.getElementById("direct-mail");
+    if (!link) {
+        return;
+    }
+
+    const address = ["info", "gerdsen.ai"].join("@");
+    link.textContent = address;
+    link.setAttribute("href", `mailto:${address}`);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     setCurrentYear();
     initHeader();
@@ -353,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initRevealAnimations();
     initServiceDetails();
     initContactForm();
+    initDirectMail();
     initParticles();
     initMediaPower();
 });
