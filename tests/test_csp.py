@@ -129,6 +129,8 @@ class CSPTests(unittest.TestCase):
         self.assertNotIn("@gerdsen.ai", note)
         self.assertIn('id="direct-mail"', note)
         self.assertIn("2027-01-01", self.docs)
+        self.assertIn("2027-01-02", self.docs)
+        self.assertIn("byte-identical", self.docs)
         self.assertIn("email-decode.min.js", self.docs)
         self.assertNotIn("GrummanAI-", self.docs)
         self.assertNotIn("GerdsenAI_KeepAwake", self.docs)

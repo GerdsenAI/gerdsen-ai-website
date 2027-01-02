@@ -64,6 +64,24 @@ https://grumman.ai is still HTTP 200 with the same strict header set. `/status`,
 `npm audit --package-lock-only` on this repository reports no vulnerabilities. The legacy public dependency pull request that stops at `qs` 6.14.1 remains conflicted and is still not this site's preview pin (`qs@6.17.2`).
 
 
+### Observed on 2027-01-02
+
+Checked again without an access session. https://gerdsen.ai is HTTP 200 (Last-Modified Sat, 02 Jan 2027 08:30:06 GMT). The served HTML is byte-identical to `index.html` on main (31935 bytes). The response still has no Content-Security-Policy, HSTS, nosniff, framing, Referrer-Policy, Permissions-Policy, COOP, or CORP header, and GitHub Pages still sends `access-control-allow-origin: *`. `/status` and `/health` are 404. The hero status line is still a decorative green mark, not a live health signal.
+
+Cloudflare Email Address Obfuscation is no longer rewriting the page. The live HTML contains neither `/cdn-cgi/l/email-protection` nor `email-decode.min.js`. `assets/js/main.js` was not rewritten. JSON-LD still contains the public contact address inside a non-executable `application/ld+json` block. Keep Email Address Obfuscation off so the bytes reviewed in git stay the bytes served.
+
+`README.md`, `SECURITY.md`, `package.json`, `package-lock.json`, `serve-local.sh`, `vercel.json`, `_config.yml`, `templates/editorial.html`, and `.git/config` return HTTP 404. `/.well-known/security.txt`, `robots.txt`, `sitemap.xml`, `CNAME`, and `assets/js/main.js` return HTTP 200. `robots.txt` disallows are still not an access control; the Jekyll exclude list is what keeps those paths unpublished.
+
+Line review of `index.html`, `assets/js/main.js`, `assets/css/main.css`, `templates/editorial.html`, `serve-local.sh`, `_config.yml`, `package.json`, and `package-lock.json` found no `eval`, `innerHTML`, `document.write`, `javascript:` URL, or Screen Wake Lock call. The one executable inline script is still `document.documentElement.classList.add("js");` and its SHA-256 still matches the meta CSP. Smooth scroll still accepts only a simple fragment id and resolves it with `getElementById`. The contact handler still refuses any action other than `https://formspree.io/f/xeozyrwa`, clips field lengths, allowlists project types, and writes status with `textContent`. Stylesheet `url()` values are same-origin only. The one `target="_blank"` link uses `rel="noopener noreferrer"`. `npm audit --package-lock-only` reports no vulnerabilities. Preview pins remain `qs@6.17.2` and `follow-redirects@1.16.3`.
+
+https://portal.gerdsen.ai `/`, `/health`, `/api/health`, and `/status` return HTTP 401 `invalid_token` with `WWW-Authenticate: Bearer`. Protected-resource metadata is HTTP 200 and reports `"protected": true` for team domain `gerdsenai.cloudflareaccess.com`. That is a healthy locked edge, not an outage, and it is not an application health check. Nothing behind the gate was called.
+
+https://status.gerdsen.ai and https://keepawake.gerdsen.ai do not resolve. This page does not call the Screen Wake Lock API. Looping video and the hero canvas both stop while the tab is hidden or reduced motion is requested.
+
+https://grumman.ai is still HTTP 200 with the same strict header set (HSTS preload, CSP including `frame-ancestors 'none'` and trusted types, COOP, CORP, nosniff, `Referrer-Policy: no-referrer`, and a locked Permissions-Policy). `/status`, `/health`, and `/.well-known/security.txt` are 404. `article.js`, `splash.js`, and `globe.js` do not request a wake lock, do not call `eval` or `innerHTML`, and do not open a network socket. `article.js` loads `/globe.js` only as a same-origin module. `globe.js` keeps source links to `http:` and `https:` URLs without userinfo. `splash.js` stores only a non-secret reveal flag in `sessionStorage`.
+
+Dependabot alerts remain disabled on this repository. Code scanning has no analysis. Secret scanning returned no open alerts. The legacy public dependency pull request that stops at `qs` 6.14.1 remains open and conflicted and is still not this site's preview pin.
+
 ## Dependency Alerts
 
 `package-lock.json` is used only for local preview (`npm run dev` via http-server). `qs` and `follow-redirects` are transitive preview dependencies of `http-server`, pinned via `overrides` in `package.json` (`qs@6.17.2`, `follow-redirects@1.16.3`). These packages are not used by the static website in a browser. Dependabot alerts are disabled on this public repository. `@fortawesome/fontawesome-free` was removed from `package.json`; it was locked and never referenced by the page.
