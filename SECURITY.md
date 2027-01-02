@@ -49,6 +49,20 @@ https://portal.gerdsen.ai `/`, `/health`, `/api/health`, and `/status` return HT
 
 https://grumman.ai is HTTP 200 with HSTS preload, a CSP that includes `frame-ancestors 'none'` and trusted types, COOP, CORP, nosniff, `Referrer-Policy: no-referrer`, and a locked Permissions-Policy. Its `/status` and `/.well-known/security.txt` are 404. The scripts it serves do not request a wake lock.
 
+### Observed on 2027-01-01
+
+Checked again without an access session. https://gerdsen.ai is HTTP 200 (Last-Modified Fri, 01 Jan 2027 08:31:57 GMT). The response still has no Content-Security-Policy, HSTS, nosniff, framing, Referrer-Policy, Permissions-Policy, COOP, or CORP header, and GitHub Pages still sends `access-control-allow-origin: *`. `/status` and `/health` are 404. The hero status line is still a decorative green mark, not a live health signal.
+
+Cloudflare Email Address Obfuscation rewrote the visible contact address in the HTML body into `/cdn-cgi/l/email-protection` and injected `/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js`. That script is same-origin, so the meta `script-src 'self'` allows it even though this repository does not author it. The JSON-LD address inside the script block was left intact. `assets/js/main.js` was not rewritten. Turn Email Address Obfuscation off for this zone so the bytes reviewed in git are the bytes served. The visible contact link is now filled in by `initDirectMail` from separate labels, so the HTML body no longer contains an address literal for that scanner to rewrite.
+
+https://portal.gerdsen.ai `/`, `/health`, `/api/health`, and `/status` return HTTP 401 `invalid_token`. Protected-resource metadata is HTTP 200 and reports `"protected": true` for team domain `gerdsenai.cloudflareaccess.com`. That is a healthy locked edge, not an outage, and it is not an application health check. Nothing behind the gate was called.
+
+https://status.gerdsen.ai and https://keepawake.gerdsen.ai do not resolve. This page does not call the Screen Wake Lock API. Looping video and the hero canvas both stop while the tab is hidden or reduced motion is requested.
+
+https://grumman.ai is still HTTP 200 with the same strict header set. `/status`, `/health`, and `/.well-known/security.txt` are 404. `article.js` and `splash.js` do not request a wake lock, do not call `eval` or `innerHTML`, and load `/globe.js` only as a same-origin module.
+
+`npm audit --package-lock-only` on this repository reports no vulnerabilities. The legacy public dependency pull request that stops at `qs` 6.14.1 remains conflicted and is still not this site's preview pin (`qs@6.17.2`).
+
 
 ## Dependency Alerts
 
